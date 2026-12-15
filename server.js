@@ -24,9 +24,9 @@ const RATE_WINDOW_MS = 60 * 1000;
 const recentSubmitsByIp = new Map();
 
 const RANK_LABELS = {
-Head of General Intelligence :"قائد الاستخبارات العامه (صلاحيات كاملة)",
-   officer : "مسؤول القبول (مراجعة وقبول/رفض)",
-   viewer: "مراجع (مشاهدة المسودات فقط)",
+  director: "مدير المكتب (صلاحيات كاملة)",
+  officer: "مسؤول القبول (مراجعة وقبول/رفض)",
+  viewer: "مراجع (مشاهدة المسودات فقط)",
 };
 
 const MIME_TYPES = {
@@ -483,6 +483,10 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
-  console.log(`Lords FIB Official Portal running at http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  server.listen(PORT, () => {
+    console.log(`Lords FIB Official Portal running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = server;
