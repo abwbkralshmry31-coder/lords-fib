@@ -24,9 +24,9 @@ const RATE_WINDOW_MS = 60 * 1000;
 const recentSubmitsByIp = new Map();
 
 const RANK_LABELS = {
-  director: "مدير المكتب (صلاحيات كاملة)",
-  officer: "مسؤول القبول (مراجعة وقبول/رفض)",
-  viewer: "مراجع (مشاهدة المسودات فقط)",
+Head of General Intelligence :"قائد الاستخبارات العامه (صلاحيات كاملة)",
+   officer : "مسؤول القبول (مراجعة وقبول/رفض)",
+   viewer: "مراجع (مشاهدة المسودات فقط)",
 };
 
 const MIME_TYPES = {
