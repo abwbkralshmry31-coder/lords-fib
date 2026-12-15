@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جدول القطاع الرسمي | FIB — سيرفر Lords</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=JetBrains+Mono:wght@500;700&family=Tajawal:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-blue" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-pill">
+      <a href="index.html#top" class="brand">
+        <div class="brand-seal">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="40" r="37" fill="#0B1220" stroke="#38BDF8" stroke-width="2" />
+            <path d="M40 15L58 22V37C58 49.5 50.2 59 40 62.5C29.8 59 22 49.5 22 37V22L40 15Z" fill="#111B30" stroke="#E2B94B" stroke-width="1.8" />
+            <text x="40" y="44" text-anchor="middle" fill="#F8FAFC" font-family="Archivo, sans-serif" font-weight="900" font-size="14">FIB</text>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <strong>FIB.BUREAU</strong>
+          <span>LORDS ROLEPLAY</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html#bureau">المكتب</a>
+        <a href="index.html#command">الرئاسة</a>
+        <a href="index.html#divisions">الأقسام</a>
+        <a href="index.html#news">الأخبار</a>
+        <a href="roster.html" class="is-current">الجدول</a>
+        <a href="index.html#join">التقديم</a>
+        <a href="index.html#status">حالة تقديمي</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="nav-auth-btn">
+          <span class="dot-admin"></span>
+          دخول المسؤولين
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-shell">
+    <section class="roster-header-card">
+      <div>
+        <div class="live-pill">
+          <span class="live-dot"></span>
+          <span>FIB // OFFICIAL ROSTER — LIVE</span>
+        </div>
+        <h1 class="display-en">OFFICIAL <span class="hollow">ROSTER.</span></h1>
+        <p class="section-sub-ar">جدول أفراد ورتب مكتب التحقيقات الفيدرالي الاستخبارات في سيرفر Lords.</p>
+      </div>
+
+      <div class="roster-stats" id="rosterStats"></div>
+    </section>
+
+    <section class="roster-toolbar">
+      <div class="search-wrap">
+        <input type="text" id="rosterSearch" placeholder="ابحث بالاسم، رقم الشارة (BN)، الرتبة، أو القسم..." />
+      </div>
+      <div class="view-toggle">
+        <button type="button" id="viewTableBtn" class="btn btn-sky btn-sm">جدول</button>
+        <button type="button" id="viewCardsBtn" class="btn btn-outline btn-sm">بطاقات</button>
+      </div>
+    </section>
+
+    <!-- Table View -->
+    <section id="rosterTableWrap" class="roster-table-wrap">
+      <div class="doj-banner">
+        <span>UNITED STATES DEPARTMENT OF JUSTICE · PERSONNEL DIVISION — LORDS FIB</span>
+        <span id="rosterClock" class="mono-clock"></span>
+      </div>
+      <div class="table-scroll">
+        <table class="roster-table">
+          <thead>
+            <tr>
+              <th>BN</th>
+              <th>الرتبة</th>
+              <th>اسم الشخصية</th>
+              <th>القسم</th>
+              <th>الشهادات</th>
+              <th>الأجنحة</th>
+              <th>الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="rosterTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Cards View -->
+    <section id="rosterCardsWrap" class="roster-cards-grid hidden"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>LORDS // FIB.BUREAU</strong>
+        <span>FEDERAL INVESTIGATION BUREAU — OFFICIAL ROSTER</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">الصفحة الرئيسية</a>
+        <a href="dashboard.html">لوحة القيادة والرتب</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/site-data.js"></script>
+  <script src="js/roster.js"></script>
+</body>
+</html>

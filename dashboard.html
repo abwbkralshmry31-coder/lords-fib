@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة القيادة والرتب | FIB — سيرفر Lords</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=JetBrains+Mono:wght@500;700&family=Tajawal:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-blue" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-gold" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-pill">
+      <a href="index.html#top" class="brand">
+        <div class="brand-seal">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="40" r="37" fill="#0B1220" stroke="#38BDF8" stroke-width="2" />
+            <path d="M40 15L58 22V37C58 49.5 50.2 59 40 62.5C29.8 59 22 49.5 22 37V22L40 15Z" fill="#111B30" stroke="#E2B94B" stroke-width="1.8" />
+            <text x="40" y="44" text-anchor="middle" fill="#F8FAFC" font-family="Archivo, sans-serif" font-weight="900" font-size="14">FIB</text>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <strong>FIB.COMMAND</strong>
+          <span>LORDS ACCESS PORTAL</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">الموقع الرئيسي</a>
+        <a href="roster.html">الجدول الرسمي</a>
+        <a href="index.html#join">صفحة التقديم</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span id="storageModeBadge" class="mode-badge">جاري التحقق...</span>
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm hidden">تسجيل خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-shell">
+    <!-- Login View -->
+    <section id="loginSection" class="auth-card">
+      <div class="auth-seal">FIB // COMMAND AUTH</div>
+      <h1>دخول القيادة والمسؤولين</h1>
+      <p class="auth-sub">
+        أدخل <strong>رمز الدخول الخاص برتبتك</strong> لعرض طلبات التقديم والمسودات المرسلة، أو رمز مدير المكتب لإدارة الرتب والصلاحيات.
+      </p>
+
+      <div id="loginError" class="form-alert is-error hidden"></div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="field-group">
+          <label for="accessCodeInput">رمز الدخول (Access Code)</label>
+          <input
+            type="password"
+            id="accessCodeInput"
+            dir="ltr"
+            class="ltr-input"
+            placeholder="أدخل رمز الدخول الخاص بك"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-sky btn-block">دخول إلى لوحة المراجعة</button>
+      </form>
+
+      <div class="auth-hint-box">
+        <strong>تنويه للإدارة (لأول استخدام):</strong>
+        <span>
+          في وضع المعاينة المحلي أو الإعداد الافتراضي، رمز مدير المكتب الافتراضي هو:
+          <code id="defaultCodeHint">LORDS-DIRECTOR-2026</code>
+          (يمكنك تغييره من ملف <code>.env</code> عند التشغيل على الخادم).
+        </span>
+      </div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboardSection" class="hidden">
+      <!-- Current Staff Banner -->
+      <div class="dash-header-card">
+        <div>
+          <span class="section-kicker">COMMAND PORTAL // LORDS FIB</span>
+          <h1 id="welcomeStaffTitle">مرحباً بك في لوحة القيادة</h1>
+          <p id="welcomeStaffRole" class="section-sub-ar"></p>
+        </div>
+
+        <div class="dash-stats" id="dashStats"></div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="dash-tabs" role="tablist">
+        <button type="button" class="dash-tab is-active" data-tab="applications">
+          الطلبات الواردة (<span id="tabAppsCount">0</span>)
+        </button>
+        <button type="button" class="dash-tab hidden" id="staffTabBtn" data-tab="staff">
+          إدارة الرتب والصلاحيات
+        </button>
+        <button type="button" class="dash-tab hidden" id="settingsTabBtn" data-tab="settings">
+          إعدادات التقديم والديسكورد
+        </button>
+      </div>
+
+      <!-- Tab 1: Applications -->
+      <div id="tab-applications" class="dash-panel is-active">
+        <div class="panel-toolbar">
+          <input type="text" id="appsSearch" placeholder="ابحث بالاسم، اسم الشخصية، الديسكورد، أو رقم الطلب..." />
+          <select id="appsStatusFilter">
+            <option value="ALL">جميع الحالات</option>
+            <option value="لم يراجع">لم يراجع</option>
+            <option value="قيد المراجعة">قيد المراجعة</option>
+            <option value="مقبول">مقبول</option>
+            <option value="مرفوض">مرفوض</option>
+          </select>
+        </div>
+
+        <div id="applicationsList" class="apps-grid"></div>
+      </div>
+
+      <!-- Tab 2: Staff & Ranks (Director Only) -->
+      <div id="tab-staff" class="dash-panel hidden">
+        <div class="staff-layout">
+          <div class="staff-form-card">
+            <h2>إضافة شخص وإعطاؤه رتبة صلاحية</h2>
+            <p class="section-sub-ar">
+              أنشئ رمز دخول خاص لأي مسؤول أو نائب لتخويله برؤية الطلبات أو مراجعتها حسب رتبته.
+            </p>
+
+            <div id="staffFormAlert" class="form-alert hidden"></div>
+
+            <form id="createStaffForm" class="fields-stack">
+              <div class="field-group">
+                <label for="staffName">اسم الشخص</label>
+                <input type="text" id="staffName" placeholder="مثال: عبدالعزيز القحطاني" required />
+              </div>
+
+              <div class="field-group">
+                <label for="staffDiscord">حساب الديسكورد</label>
+                <input type="text" id="staffDiscord" dir="ltr" class="ltr-input" placeholder="e.g. aziz_fib" required />
+              </div>
+
+              <div class="field-group">
+                <label for="staffRank">الرتبة / مستوى الصلاحية</label>
+                <select id="staffRank" required>
+                  <option value="viewer">مراجع (مشاهدة الطلبات والمسودات فقط)</option>
+                  <option value="officer" selected>مسؤول القبول (مشاهدة + قبول/رفض وملاحظات)</option>
+                  <option value="director">مدير المكتب (صلاحيات كاملة + إدارة الرتب)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="staffAccessCode">رمز الدخول الخاص به (اتركه فارغاً للتوليد التلقائي)</label>
+                <input type="text" id="staffAccessCode" dir="ltr" class="ltr-input" placeholder="مثال: FIB-AZIZ-991" />
+              </div>
+
+              <button type="submit" class="btn btn-gold">إنشاء الحساب ومنح الصلاحية</button>
+            </form>
+          </div>
+
+          <div class="staff-list-card">
+            <h2>قائمة المخولين والرتب الحالية</h2>
+            <div id="staffList" class="staff-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Portal Settings (Director Only) -->
+      <div id="tab-settings" class="dash-panel hidden">
+        <div class="settings-card">
+          <h2>التحكم بحالة التقديم والإعدادات</h2>
+          <p class="section-sub-ar">افتح أو أغلق استقبال طلبات التقديم في الصفحة الرئيسية فوراً.</p>
+
+          <form id="settingsForm" class="fields-stack">
+            <div class="fields-grid">
+              <div class="field-group">
+                <label for="settingStatus">حالة استقبال التقديمات</label>
+                <select id="settingStatus">
+                  <option value="OPEN">مفتوح (OPEN)</option>
+                  <option value="CLOSED">مغلق (CLOSED)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="settingIntake">رقم الدورة (Intake)</label>
+                <input type="text" id="settingIntake" dir="ltr" class="ltr-input" placeholder="#01" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="settingWebhookNote">حالة ربط الديسكورد</label>
+              <div id="webhookStatusInfo" class="webhook-info-box"></div>
+            </div>
+
+            <button type="submit" class="btn btn-sky">حفظ الإعدادات</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dossier Inspection Modal -->
+  <div id="dossierModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <span id="modalCaseId" class="file-tag">FIB-2026-000000</span>
+        <button type="button" id="closeDossierModal" class="modal-close" aria-label="إغلاق">✕</button>
+      </div>
+      <h2 id="modalApplicantTitle"></h2>
+      <div id="modalDossierBody" class="dossier-body"></div>
+
+      <div id="modalReviewControls" class="dossier-review-box">
+        <h3>قرار المراجعة</h3>
+        <div class="fields-grid">
+          <div class="field-group">
+            <label for="reviewStatusSelect">تحديث الحالة</label>
+            <select id="reviewStatusSelect">
+              <option value="لم يراجع">لم يراجع</option>
+              <option value="قيد المراجعة">قيد المراجعة</option>
+              <option value="مقبول">مقبول</option>
+              <option value="مرفوض">مرفوض</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="reviewNoteInput">ملاحظة للمتقدم / القيادة</label>
+            <input type="text" id="reviewNoteInput" placeholder="مثال: مقبول مبدئياً، تواصل بالديسكورد للمقابلة" />
+          </div>
+        </div>
+        <div class="dossier-actions">
+          <button type="button" id="saveReviewBtn" class="btn btn-gold">حفظ القرار وإشعار الديسكورد</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="copyToast" class="copy-toast hidden">تم النسخ بنجاح</div>
+
+  <script src="js/config.js"></script>
+  <script src="js/site-data.js"></script>
+  <script src="js/storage-adapter.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

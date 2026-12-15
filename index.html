@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIB — مكتب التحقيقات الفيدرالي الاستخبارات | سيرفر Lords</title>
+  <meta
+    name="description"
+    content="الموقع الرسمي لمكتب التحقيقات الفيدرالي الاستخبارات (FIB) في سيرفر Lords RP — القيادة، الأقسام، الأخبار، الجدول، التقديم، ومتابعة حالة الطلبات."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=JetBrains+Mono:wght@500;700&family=Tajawal:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Classified Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-badge">FIB // LORDS RP</div>
+      <div class="preloader-line">DECRYPTING CLASSIFIED FILE — <span id="preloaderPct">0</span>%</div>
+      <div class="preloader-bar"><span id="preloaderBar"></span></div>
+    </div>
+  </div>
+
+  <!-- Tactical Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-blue" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-gold" aria-hidden="true"></div>
+
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-pill">
+      <a href="#top" class="brand" aria-label="الرئيسية - مكتب FIB">
+        <div class="brand-seal">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="40" r="37" fill="#0B1220" stroke="#38BDF8" stroke-width="2" />
+            <circle cx="40" cy="40" r="31" stroke="rgba(226,185,75,0.55)" stroke-width="1.2" stroke-dasharray="3 3" />
+            <path d="M40 15L58 22V37C58 49.5 50.2 59 40 62.5C29.8 59 22 49.5 22 37V22L40 15Z" fill="#111B30" stroke="#E2B94B" stroke-width="1.8" />
+            <text x="40" y="44" text-anchor="middle" fill="#F8FAFC" font-family="Archivo, sans-serif" font-weight="900" font-size="14" letter-spacing="1.5">FIB</text>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <strong>FIB.BUREAU</strong>
+          <span>LORDS ROLEPLAY</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#bureau">المكتب</a>
+        <a href="#command">الرئاسة</a>
+        <a href="#divisions">الأقسام</a>
+        <a href="#news">الأخبار</a>
+        <a href="#legends">لن ننساهم</a>
+        <a href="roster.html">الجدول</a>
+        <a href="#join">التقديم</a>
+        <a href="#status">حالة تقديمي</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="nav-auth-btn" title="لوحة القيادة ومراجعة الطلبات">
+          <span class="dot-admin"></span>
+          لوحة القيادة
+        </a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="فتح القائمة">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer hidden">
+      <a href="#bureau">المكتب</a>
+      <a href="#command">الرئاسة</a>
+      <a href="#divisions">الأقسام</a>
+      <a href="#news">الأخبار</a>
+      <a href="#legends">لن ننساهم</a>
+      <a href="roster.html">الجدول</a>
+      <a href="#join">التقديم</a>
+      <a href="#status">حالة تقديمي</a>
+      <a href="dashboard.html" class="drawer-admin">لوحة القيادة والرتب</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="top" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="live-pill">
+            <span class="live-dot"></span>
+            <span>LORDS RP / FIVEM ROLEPLAY</span>
+          </div>
+
+          <h1 class="hero-title">
+            مكتب التحقيقات <span class="sky-accent">الفدرالي</span>
+          </h1>
+          <p class="hero-en-sub">FEDERAL INVESTIGATION BUREAU — قطاع الاستخبارات</p>
+
+          <p class="hero-lead">
+            نلاحق الجريمة المنظمة، نفكك الشبكات الإجرامية، ونحمي أمن واستقرار سيرفر
+            <strong>Lords</strong> عبر العمل الاستخباراتي الدقيق والانضباط الميداني.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#join" class="btn btn-sky">قدّم الحين</a>
+            <a href="#command" class="btn btn-outline">تعرّف على الرئاسة</a>
+            <a href="#status" class="btn btn-ghost-light">متابعة حالة تقديمي</a>
+          </div>
+
+          <div class="hero-telemetry">
+            <div class="telemetry-item">
+              <small>STATUS // حالة التقديم</small>
+              <strong id="heroRecruitmentStatus" class="status-open-text">OPEN — مفتوح الآن</strong>
+            </div>
+            <div class="telemetry-item">
+              <small>SECTOR // القطاع</small>
+              <strong>FIB الاستخبارات</strong>
+            </div>
+            <div class="telemetry-item">
+              <small>INTAKE // الدورة</small>
+              <strong id="heroIntakeNo">#01</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tactical Reticle & Seal -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="reticle-frame">
+            <span class="bracket br-tl"></span>
+            <span class="bracket br-tr"></span>
+            <span class="bracket br-bl"></span>
+            <span class="bracket br-br"></span>
+            <span class="hud-tag hud-top">EST. LOS SANTOS • LORDS</span>
+            <span class="hud-tag hud-bottom">FIB // HQ INTELLIGENCE</span>
+
+            <div class="orbit orbit-outer"><span class="orbit-dot"></span></div>
+            <div class="orbit orbit-inner"><span class="orbit-dot dot-gold"></span></div>
+
+            <div class="center-seal">
+              <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="90" cy="90" r="84" fill="#0A1120" stroke="#38BDF8" stroke-width="2" />
+                <circle cx="90" cy="90" r="74" stroke="rgba(226,185,75,0.5)" stroke-width="1.5" stroke-dasharray="4 4" />
+                <circle cx="90" cy="90" r="62" stroke="rgba(56,189,248,0.25)" stroke-width="1" />
+                <path
+                  d="M90 30L135 47V84C135 114.5 115.6 138 90 147C64.4 138 45 114.5 45 84V47L90 30Z"
+                  fill="url(#heroShield)"
+                  stroke="#E2B94B"
+                  stroke-width="2.5"
+                />
+                <text x="90" y="88" text-anchor="middle" fill="#F8FAFC" font-family="Archivo, sans-serif" font-weight="900" font-size="30" letter-spacing="3">FIB</text>
+                <text x="90" y="108" text-anchor="middle" fill="#E2B94B" font-family="JetBrains Mono, monospace" font-weight="700" font-size="9" letter-spacing="2">LORDS BUREAU</text>
+                <defs>
+                  <linearGradient id="heroShield" x1="90" y1="30" x2="90" y2="147" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#172542" />
+                    <stop offset="1" stop-color="#080D19" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 — THE BUREAU -->
+    <section id="bureau" class="section-block bureau-section">
+      <div class="container">
+        <div class="section-kicker">01 — THE BUREAU</div>
+        <div class="manifesto-box">
+          <h2 class="manifesto-text">
+            في <span class="hl-sky">سيرفر Lords</span>، يقف مكتب التحقيقات <span class="hl-sky">الفدرالي</span> كخط الدفاع الاستخباراتي الأول لحماية <span class="hl-sky">المجتمع</span>، تفكيك <span class="hl-sky">الجريمة المنظمة</span>، وكشف <span class="hl-sky">الحقائق</span> قبل أن تتحول إلى تهديد فعلي داخل المدينة.
+          </h2>
+          <p class="manifesto-sub">
+            لا نعتمد على القوة الميدانية فقط؛ عملنا يبدأ بجمع المعلومات، بناء الملفات السرية، التحقيق المحترف، والتنسيق الدقيق بين الوحدات تحت إشراف قيادة عليا منضبطة.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — BUREAU COMMAND -->
+    <section id="command" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">02 — BUREAU COMMAND</span>
+          <h2 class="display-en">THE <span class="hollow">COMMAND.</span></h2>
+          <p class="section-sub-ar">رئاسة القطاع — القيادة العليا لمكتب FIB، أصحاب القرار وكل الملفات الحساسة تمر عبرهم.</p>
+        </div>
+
+        <div id="commandGrid" class="command-grid"></div>
+      </div>
+    </section>
+
+    <!-- 03 — DIVISIONS -->
+    <section id="divisions" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">03 — DIVISIONS</span>
+          <h2 class="display-en">THE <span class="hollow">UNITS.</span></h2>
+          <p class="section-sub-ar">الأقسام ومسؤوليها داخل المكتب — اضغط على رقم الآيدي لنسخه مباشرة.</p>
+        </div>
+
+        <div id="divisionsList" class="divisions-stack"></div>
+      </div>
+    </section>
+
+    <!-- PRESS ROOM / LATEST NEWS -->
+    <section id="news" class="section-block">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">PRESS ROOM — البيانات الصحفية</span>
+            <h2 class="display-en">LATEST <span class="hollow">NEWS.</span></h2>
+            <p class="section-sub-ar">آخر أخبار وتصريحات مكتب التحقيقات الفيدرالي في سيرفر Lords.</p>
+          </div>
+          <a href="roster.html" class="btn btn-outline">استعراض الجدول الرسمي ←</a>
+        </div>
+
+        <div id="newsGrid" class="news-grid"></div>
+      </div>
+    </section>
+
+    <!-- 04 — HALL OF HONOR -->
+    <section id="legends" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">04 — HALL OF HONOR</span>
+          <h2 class="display-en">THE <span class="hollow">LEGENDS.</span></h2>
+          <p class="section-sub-ar">أشخاص لن ننساهم — سجل الشرف للعملاء والقادة الذين تركوا بصمة خالدة في القطاع.</p>
+        </div>
+
+        <div id="legendsGrid" class="legends-grid"></div>
+      </div>
+    </section>
+
+    <!-- 05 — RECRUITMENT -->
+    <section id="join" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">05 — RECRUITMENT</span>
+          <h2 class="display-en">JOIN THE <span class="hollow">BUREAU.</span></h2>
+          <p class="section-sub-ar">تبي تصير عميل استخبارات في سيرفر Lords؟ اتبع المراحل الثلاث وقدّم ملفك الآن.</p>
+        </div>
+
+        <!-- Recruitment Overview + 4-Step Flow -->
+        <div class="join-overview-card">
+          <div class="join-overview-info">
+            <h3>آلية القبول والمراجعة</h3>
+            <p>
+              يتم إرسال ملفك فور التقديم إلى قناة القيادة في الديسكورد وإلى لوحة المراجعة الخاصة بالرتب المخولة.
+              يمكنك بعدها متابعة حالة طلبك مباشرة من قسم <a href="#status" class="inline-link">حالة تقديمي</a>.
+            </p>
+            <div class="join-stats">
+              <div class="stat-box">
+                <small>STATUS</small>
+                <strong id="joinStatusBadge" class="status-open-text">OPEN</strong>
+              </div>
+              <div class="stat-box">
+                <small>INTAKE NO.</small>
+                <strong id="joinIntakeBadge">#01</strong>
+              </div>
+              <div class="stat-box">
+                <small>APPLICANTS</small>
+                <strong id="joinApplicantsCount">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="join-flow-list">
+            <div class="flow-step">
+              <span class="flow-num">01</span>
+              <div>
+                <small>SEC-01</small>
+                <strong>البيانات الشخصية</strong>
+              </div>
+            </div>
+            <div class="flow-step">
+              <span class="flow-num">02</span>
+              <div>
+                <small>SEC-02</small>
+                <strong>الملف والدوافع</strong>
+              </div>
+            </div>
+            <div class="flow-step">
+              <span class="flow-num">03</span>
+              <div>
+                <small>SEC-03</small>
+                <strong>تقييم المواقف</strong>
+              </div>
+            </div>
+            <div class="flow-step is-done">
+              <span class="flow-num">✓</span>
+              <div>
+                <small>REVIEW</small>
+                <strong>لم يراجع · قيد المراجعة · مقبول · مرفوض</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Closed Notice (shown if Director closes recruitment) -->
+        <div id="recruitmentClosedNotice" class="closed-notice hidden">
+          <h3>التقديم مغلق مؤقتاً من قبل رئاسة المكتب</h3>
+          <p>يمكنك متابعة حالة طلبك السابق من الأسفل أو متابعة إعلانات فتح التقديم في ديسكورد سيرفر Lords.</p>
+        </div>
+
+        <!-- Application Form Wizard -->
+        <div id="applicationWizardBox" class="wizard-card">
+          <div class="wizard-progress">
+            <div class="steps-nav" role="tablist" aria-label="مراحل التقديم">
+              <button type="button" class="step-tab is-active" data-step="1" role="tab" aria-selected="true">
+                <span class="step-circle">1</span>
+                <span class="step-meta">
+                  <small>المرحلة الأولى</small>
+                  <strong>البيانات الشخصية</strong>
+                </span>
+              </button>
+
+              <button type="button" class="step-tab" data-step="2" role="tab" aria-selected="false">
+                <span class="step-circle">2</span>
+                <span class="step-meta">
+                  <small>المرحلة الثانية</small>
+                  <strong>الملف والدوافع</strong>
+                </span>
+              </button>
+
+              <button type="button" class="step-tab" data-step="3" role="tab" aria-selected="false">
+                <span class="step-circle">3</span>
+                <span class="step-meta">
+                  <small>المرحلة الثالثة</small>
+                  <strong>تقييم المواقف والإرسال</strong>
+                </span>
+              </button>
+            </div>
+
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progressFill" style="width: 33.33%"></div>
+            </div>
+          </div>
+
+          <div id="formAlert" class="form-alert hidden" role="alert"></div>
+
+          <form id="fibApplicationForm" novalidate>
+            <!-- Step 1 -->
+            <div class="form-step is-active" data-step-panel="1">
+              <div class="step-heading">
+                <h3>1. البيانات الشخصية</h3>
+                <p>أدخل بياناتك واسم شخصيتك بالإنجليزي بدقة.</p>
+              </div>
+
+              <div class="fields-grid">
+                <div class="field-group">
+                  <label for="applicantName">اسمك <span class="req">*</span></label>
+                  <input type="text" id="applicantName" name="applicantName" placeholder="مثال: خالد العتيبي" maxlength="60" required />
+                  <small class="field-hint">اسمك الحقيقي أو الاسم الذي تفضل مناداتك به (OOC).</small>
+                  <span class="field-error" id="err-applicantName"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="characterName">اسم الشخصية بالإنجليزي <span class="req">*</span></label>
+                  <input type="text" id="characterName" name="characterName" dir="ltr" class="ltr-input" placeholder="e.g. Alex Mercer" maxlength="50" required />
+                  <small class="field-hint">يُكتب بالأحرف الإنجليزية فقط (الاسم الأول واسم العائلة).</small>
+                  <span class="field-error" id="err-characterName"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="age">العمر <span class="req">*</span></label>
+                  <input type="number" id="age" name="age" min="14" max="70" placeholder="مثال: 20" required />
+                  <small class="field-hint">العمر الحقيقي بالأرقام.</small>
+                  <span class="field-error" id="err-age"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="discordUsername">حساب الديسكورد <span class="req">*</span></label>
+                  <input type="text" id="discordUsername" name="discordUsername" dir="ltr" class="ltr-input" placeholder="e.g. khaled_rp" maxlength="40" required />
+                  <small class="field-hint">يُستخدم للتواصل معك ولمتابعة حالة طلبك لاحقاً.</small>
+                  <span class="field-error" id="err-discordUsername"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="form-step" data-step-panel="2">
+              <div class="step-heading">
+                <h3>2. الملف والدوافع</h3>
+                <p>وضّح أسبابك للانضمام ومدى معرفتك بطبيعة عمل مكتب FIB.</p>
+              </div>
+
+              <div class="fields-stack">
+                <div class="field-group">
+                  <div class="label-row">
+                    <label for="reasons">أسبابك <span class="req">*</span></label>
+                    <span class="char-counter" data-counter-for="reasons">0 / 600</span>
+                  </div>
+                  <textarea id="reasons" name="reasons" rows="4" maxlength="600" placeholder="اذكر الأسباب التي تدفعك للانضمام إلى مكتب FIB الاستخبارات في سيرفر Lords..." required></textarea>
+                  <small class="field-hint">اكتب إجابة واضحة ومفصلة (20 حرفاً على الأقل).</small>
+                  <span class="field-error" id="err-reasons"></span>
+                </div>
+
+                <div class="field-group">
+                  <div class="label-row">
+                    <label for="bureauKnowledge">معرفتك بالمكتب <span class="req">*</span></label>
+                    <span class="char-counter" data-counter-for="bureauKnowledge">0 / 600</span>
+                  </div>
+                  <textarea id="bureauKnowledge" name="bureauKnowledge" rows="4" maxlength="600" placeholder="اشرح معرفتك بمكتب FIB ومهامه الاستخباراتية والفرق بينه وبين القطاعات الأمنية الأخرى..." required></textarea>
+                  <small class="field-hint">وضّح فهمك للتحقيقات والسرية والعمل الاستخباراتي (20 حرفاً على الأقل).</small>
+                  <span class="field-error" id="err-bureauKnowledge"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="form-step" data-step-panel="3">
+              <div class="step-heading">
+                <h3>3. تقييم المواقف والمراجعة النهائية</h3>
+                <p>أجب عن سؤال التصرف تحت الضغط، ثم راجع ملفك قبل الإرسال.</p>
+              </div>
+
+              <div class="fields-stack">
+                <div class="field-group">
+                  <div class="label-row">
+                    <label for="pressureHandling">كيف تتصرف تحت الضغط؟ <span class="req">*</span></label>
+                    <span class="char-counter" data-counter-for="pressureHandling">0 / 700</span>
+                  </div>
+                  <textarea id="pressureHandling" name="pressureHandling" rows="5" maxlength="700" placeholder="اشرح كيف تحافظ على هدوئك وتتخذ القرار الصحيح في العمليات الحرجة وتحت الضغط العالي..." required></textarea>
+                  <small class="field-hint">اذكر أسلوبك العملي في المواقف الصعبة (20 حرفاً على الأقل).</small>
+                  <span class="field-error" id="err-pressureHandling"></span>
+                </div>
+
+                <div class="review-box" aria-label="ملخص الطلب قبل الإرسال">
+                  <div class="review-head">
+                    <h4>ملخص ملفك قبل الإرسال</h4>
+                    <span class="review-tag">Lords • FIB</span>
+                  </div>
+                  <div class="review-grid" id="reviewSummary"></div>
+                </div>
+
+                <label class="consent-box">
+                  <input type="checkbox" id="acceptRules" name="acceptRules" required />
+                  <span>
+                    أقر بأن جميع البيانات صحيحة وألتزم بقوانين سيرفر <strong>Lords</strong> وأنظمة قطاع <strong>FIB الاستخبارات</strong>.
+                  </span>
+                </label>
+                <span class="field-error" id="err-acceptRules"></span>
+              </div>
+            </div>
+
+            <div class="wizard-actions">
+              <button type="button" id="prevBtn" class="btn btn-secondary hidden">السابق</button>
+              <div class="actions-spacer"></div>
+              <button type="button" id="clearDraftBtn" class="btn btn-ghost">مسح المسودة</button>
+              <button type="button" id="nextBtn" class="btn btn-sky">التالي</button>
+              <button type="submit" id="submitBtn" class="btn btn-gold hidden">
+                <span class="btn-label">إرسال الطلب</span>
+                <span class="btn-spinner hidden" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Success Receipt -->
+          <div id="successView" class="success-view hidden" aria-live="polite">
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="21" stroke="#22C55E" stroke-width="2.5" fill="rgba(34,197,94,0.12)" />
+                <path d="M15 24.5L21 30.5L33.5 18" stroke="#22C55E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>تم استلام ملفك وحفظه بنجاح!</h3>
+            <p id="successMessage"></p>
+
+            <div class="case-card">
+              <span>رقم الطلب المرجعي (احفظه للمتابعة)</span>
+              <div class="case-id-row">
+                <code id="caseIdDisplay">FIB-2026-000000</code>
+                <button type="button" id="copyCaseBtn" class="btn btn-secondary btn-sm">نسخ الرقم</button>
+              </div>
+              <small>يمكنك الاستعلام عن حالة طلبك في أي وقت من قسم «حالة تقديمي» بالأسفل.</small>
+            </div>
+
+            <div id="demoPreviewBox" class="demo-preview hidden">
+              <div class="demo-preview-head">
+                <span>معاينة رسالة الديسكورد (تم حفظ الطلب محلياً لأن خادم Node/Webhook غير مربوط بعد)</span>
+              </div>
+              <pre id="demoEmbedPreview"></pre>
+            </div>
+
+            <div class="success-actions">
+              <button type="button" id="newApplicationBtn" class="btn btn-sky">تقديم طلب جديد</button>
+              <a href="#status" class="btn btn-outline">متابعة حالة الطلب</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 — APPLICATION STATUS LOOKUP -->
+    <section id="status" class="section-block">
+      <div class="container">
+        <div class="status-lookup-card">
+          <div class="status-lookup-info">
+            <span class="section-kicker">06 — APPLICATION STATUS</span>
+            <h2>حالة تقديمي في <span class="sky-accent">FIB</span></h2>
+            <p>
+              أدخل <strong>رقم الطلب المرجعي</strong> أو <strong>حساب الديسكورد</strong> الذي قدّمت به لمعرفة مرحلة المراجعة الحالية وملاحظات القيادة.
+            </p>
+          </div>
+
+          <form id="statusLookupForm" class="status-lookup-form">
+            <input
+              type="text"
+              id="lookupQuery"
+              dir="ltr"
+              class="ltr-input"
+              placeholder="FIB-2026-XXXXXX أو يوزر الديسكورد"
+              required
+            />
+            <button type="submit" class="btn btn-sky">تحقق من الحالة</button>
+          </form>
+
+          <div id="statusLookupResult" class="status-result hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- News Modal -->
+  <div id="newsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalNewsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="modalNewsId" class="file-tag">FIB-N-001</span>
+        <button type="button" id="closeNewsModal" class="modal-close" aria-label="إغلاق">✕</button>
+      </div>
+      <h3 id="modalNewsTitle"></h3>
+      <small id="modalNewsDate" class="modal-date"></small>
+      <p id="modalNewsBody" class="modal-body"></p>
+    </div>
+  </div>
+
+  <!-- Toast notification for Copy ID -->
+  <div id="copyToast" class="copy-toast hidden">تم نسخ الآيدي بنجاح</div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>LORDS // FIB.BUREAU</strong>
+        <span>FEDERAL INVESTIGATION BUREAU — FIVEM ROLEPLAY · 2026</span>
+      </div>
+      <div class="footer-links">
+        <a href="roster.html">جدول القطاع</a>
+        <a href="dashboard.html">لوحة القيادة والرتب</a>
+        <a href="#join">التقديم</a>
+      </div>
+      <p class="footer-disclaimer">قطاع خيالي خاص بسيرفر رول بلاي Lords RP — وليس جهة حكومية حقيقية.</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/site-data.js"></script>
+  <script src="js/storage-adapter.js"></script>
+  <script src="js/discord.js"></script>
+  <script src="js/portal.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
